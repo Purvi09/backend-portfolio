@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>purvi · backend engineer</title>
+<meta name="claude:search" content="A playful neo-brutalist portfolio for a backend engineer: thick outlines, pastel bento cards and tilted stickers. The hero has a small terminal toy where visitors run API requests like GET /about and get JSON back. Then experience, projects, open-source pull requests, skills and contact. Gen Z bento-grid developer portfolio.">
+<meta name="description" content="Purvi, backend engineer: serverless, event-driven systems on AWS, async pipelines, WebSockets and distributed locking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE gen-z, playful but legible; every fact readable at a glance
+   IDEA neo-brutalist bento board: thick outlines, hard shadows, pastel blocks, tilted stickers
+   PICTURE the hero bento: giant lowercase name card + a working toy (chat agent or API terminal)
+   COLOUR dotted off-white paper, black ink and outlines, three pastels per page + one hot colour
+   TYPE Unbounded for display, Space Grotesk for text, JetBrains Mono for code bits
+   LAYOUT laptop: name card + stats left, toy right, then full-width sections; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4ef,#121212);--ink:light-dark(#111111,#f4f4ef);--card:light-dark(#ffffff,#1b1b1b);--soft:light-dark(#55554f,#b5b5ad);--a1:#93c5fd;--a2:#fde047;--a3:#fdba74;--hot:light-dark(#2563eb,#74a7ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Space Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip;background-image:radial-gradient(color-mix(in srgb,var(--ink) 16%,transparent) 1px,transparent 1.2px);background-size:22px 22px}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.box{background:var(--card);border:2.5px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink)}
+.p1,.p2,.p3{color:#111}
+.p1{background:var(--a1)}.p2{background:var(--a2)}.p3{background:var(--a3)}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+nav.top{position:sticky;top:12px;z-index:9;margin-top:12px}
+nav.top .box{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding:10px 12px 10px 18px;border-radius:999px;box-shadow:4px 4px 0 var(--ink)}
+.logo{font:800 18px Unbounded,Arial,sans-serif;text-decoration:none;margin-right:auto}
+.logo span{color:var(--hot)}
+nav.top a.l{text-decoration:none;font-weight:500;padding:6px 2px}
+nav.top a.l:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:2.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font:700 15px "Space Grotesk",Arial,sans-serif;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s;cursor:pointer}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.blk{background:#111;color:#fff;border-color:#111}
+:root[data-theme=dark] .btn.blk{background:var(--a2);color:#111}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.blk{background:var(--a2);color:#111}}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;padding:34px 0 40px}
+.left{display:grid;gap:22px;align-content:start}
+.name{position:relative;padding:28px 28px 30px}
+.hi{font:500 18px "JetBrains Mono",monospace;margin:0}
+.big{font:800 clamp(72px,11vw,142px)/.92 Unbounded,Arial,sans-serif;letter-spacing:-.05em;margin:6px 0 14px}
+.big span{color:var(--hot)}
+.tag{font-size:clamp(19px,2vw,23px);line-height:1.35;font-weight:500;margin:0 0 22px;max-width:30ch}
+.tag b{background:var(--a2);color:#111;padding:0 6px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.stk{position:absolute;font:700 14px "JetBrains Mono",monospace;padding:8px 14px;border:2.5px solid #111;border-radius:999px;color:#111;box-shadow:3px 3px 0 #111;white-space:nowrap}
+.stk.s1{top:-16px;right:22px;background:var(--a1);transform:rotate(6deg)}
+.stk.s1 i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#16a34a;margin-right:8px;animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.stat{padding:16px 18px}
+.stat b{display:block;font:800 clamp(26px,3vw,36px)/1.05 Unbounded,Arial,sans-serif;letter-spacing:-.03em}
+.stat span{font-size:15px;font-weight:500}
+.toy{display:flex;flex-direction:column;overflow:hidden;min-height:520px}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:2.5px solid var(--ink);font:600 14px "JetBrains Mono",monospace}
+.bar i{width:13px;height:13px;border-radius:50%;border:2px solid var(--ink)}
+.bar i:nth-child(1){background:#ff6b6b}.bar i:nth-child(2){background:#ffd43b}.bar i:nth-child(3){background:#51cf66}
+.bar span{margin-left:8px}
+.log{flex:1;padding:18px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;max-height:440px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px;border-top:2.5px solid var(--ink)}
+.chip{min-height:40px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font:600 14px "JetBrains Mono",monospace;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.chip:hover{background:var(--a2);color:#111}
+.chip[disabled]{opacity:.5;cursor:wait}
+.ticker{background:#111;color:var(--a2);border-block:2.5px solid #111;overflow:hidden;transform:rotate(-1.2deg);margin:26px -20px 10px}
+.ticker div{display:flex;gap:28px;width:max-content;padding:14px 0;font:700 20px Unbounded,Arial,sans-serif;white-space:nowrap;animation:slide 38s linear infinite}
+.ticker em{font-style:normal;color:#fff}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:56px 0 8px}
+h2{display:inline-block;font:800 clamp(30px,4.4vw,46px)/1 Unbounded,Arial,sans-serif;letter-spacing:-.04em;margin:0 0 26px;padding:10px 18px;border:2.5px solid #111;border-radius:16px;color:#111;box-shadow:4px 4px 0 #111;transform:rotate(-1.5deg)}
+.jobs{display:grid;gap:22px}
+.job{padding:24px}
+.jh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px 16px;flex-wrap:wrap}
+.jh h3{font:800 24px/1.15 Unbounded,Arial,sans-serif;letter-spacing:-.03em;margin:0}
+.jh p{margin:4px 0 0;font-weight:500;color:var(--soft)}
+.pill{font:600 13px "JetBrains Mono",monospace;padding:5px 12px;border:2px solid var(--ink);border-radius:999px;white-space:nowrap}
+ul.arr{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+ul.arr li{position:relative;padding-left:30px}
+ul.arr li::before{content:"→";position:absolute;left:0;font-weight:700;color:var(--hot)}
+.p1 ul.arr li::before,.p2 ul.arr li::before,.p3 ul.arr li::before{color:#111}
+.hl{background:var(--a2);color:#111;padding:0 5px;border-radius:5px;font-weight:600}
+.proj{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;padding:26px;position:relative}
+.proj h3{font:800 clamp(24px,3vw,32px)/1.1 Unbounded,Arial,sans-serif;letter-spacing:-.03em;margin:0 0 10px}
+.proj p{margin:0}
+.side{display:flex;flex-direction:column;gap:14px}
+.metric{background:#111;color:#fff;border-radius:16px;padding:18px}
+.metric b{display:block;font:800 clamp(30px,3.6vw,42px)/1 Unbounded,Arial,sans-serif;letter-spacing:-.04em;color:var(--a2)}
+.metric span{font-size:15px}
+.tech{display:flex;flex-wrap:wrap;gap:6px}
+.tech span{font:600 13px "JetBrains Mono",monospace;padding:4px 10px;border:2px solid #111;border-radius:8px;background:#fff;color:#111}
+.proj .stk{top:-18px;right:26px;background:var(--a3);transform:rotate(-5deg)}
+.mini{margin-top:22px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;align-items:center}
+.mini h3{font:800 22px Unbounded,Arial,sans-serif;margin:0 0 4px;letter-spacing:-.03em}
+.mini p{margin:0}
+.oss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.pr{display:flex;flex-direction:column;gap:8px;padding:22px;text-decoration:none;position:relative;transition:transform .12s,box-shadow .12s}
+.pr:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink)}
+.pr .mono{font-size:13px;font-weight:600;opacity:.75}
+.pr h3{margin:0;font:700 20px/1.25 "Space Grotesk",Arial,sans-serif}
+.pr p{margin:0;font-size:16px}
+.pr .go{margin-top:auto;padding-top:10px;font-weight:700}
+.pr .stk{top:-16px;right:16px;background:#fff;transform:rotate(4deg)}
+.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:22px}
+.edu .box{padding:24px}
+.edu h3{font:800 22px/1.2 Unbounded,Arial,sans-serif;margin:0 0 6px;letter-spacing:-.03em}
+.edu .cg{font:800 54px/1 Unbounded,Arial,sans-serif;letter-spacing:-.05em;margin-top:14px}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.skills .box{padding:22px}
+.skills h3{margin:0 0 12px;font:700 15px "JetBrains Mono",monospace}
+.skills .tech span{font-size:14px;padding:5px 11px}
+.cta{margin:64px 0 0;padding:clamp(26px,5vw,56px);text-align:left;position:relative}
+.cta h2{all:unset;display:block;font:800 clamp(40px,7vw,84px)/.95 Unbounded,Arial,sans-serif;letter-spacing:-.05em;margin:0 0 18px}
+.cta p{font-size:19px;margin:0 0 24px;max-width:46ch;font-weight:500}
+.cta .stk{top:-18px;right:30px;background:#fff;transform:rotate(-7deg)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:34px 0 40px;font:500 14px "JetBrains Mono",monospace;color:var(--soft)}
+@media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr)}.toy{min-height:460px}.oss{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:720px){.proj,.edu,.skills,.oss{grid-template-columns:minmax(0,1fr)}.mini{grid-template-columns:minmax(0,1fr)}nav.top a.l{display:none}}
+@media(max-width:520px){.stats{grid-template-columns:minmax(0,1fr)}.name{padding:24px 20px}.stk.s1{right:12px}.job,.proj{padding:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker div{animation:none;flex-wrap:wrap;width:auto;padding:14px 20px}.stk.s1 i{animation:none}.btn,.pr{transition:none}}
+
+.toy{background:#0f0f10;color:#e9e9e2}
+.toy .bar{background:var(--a2);color:#111}
+.toy .bar i{border-color:#111}
+.toy .chips{border-top-color:var(--ink);background:var(--card)}
+.log{font:14px/1.6 "JetBrains Mono",monospace;gap:4px}
+.log pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+.cmd{color:var(--a2)}.cmd::before{content:"$ ";color:#8c8c85}
+.ok{color:#51cf66}.err{color:#ff8787}.k{color:#93c5fd}.s{color:#fde68a}.n{color:#fdba74}.dim{color:#8c8c85}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><div class="box">
+  <a class="logo" href="#">purvi<span>.</span>sys</a>
+  <a class="l" href="#work">work</a><a class="l" href="#projects">projects</a><a class="l" href="#oss">open source</a>
+  <a class="btn blk" href="#contact">hire me →</a>
+</div></nav>
+
+<header class="hero">
+  <div class="left">
+    <div class="box name">
+      <span class="stk s1"><i></i>open to backend roles</span>
+      <p class="hi">hi, i'm</p>
+      <h1 class="big">purvi<span>.</span></h1>
+      <p class="tag">backend engineer who makes slow, fragile systems <b>fast &amp; boring</b>. queues, lambdas, websockets, locks.</p>
+      <div class="row"><a class="btn blk" href="#contact">let's talk →</a><a class="btn" href="https://github.com/purvi09">github ↗</a><a class="btn" href="https://www.linkedin.com/in/purvi09/">linkedin ↗</a></div>
+    </div>
+    <div class="stats"><div class="box stat p2"><b>100+</b><span>APIs moved to infra-as-code</span></div><div class="box stat p1"><b>6+</b><span>client API domains secured</span></div><div class="box stat p3"><b>2 yrs</b><span>production on AWS</span></div></div>
+  </div>
+  <div class="box toy" aria-label="Terminal toy: run a request to learn about Purvi">
+    <div class="bar"><i></i><i></i><i></i><span>purvi@prod:~ — api</span></div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="chips"><button class="chip" type="button">GET /about</button><button class="chip" type="button">GET /wins</button><button class="chip" type="button">GET /stack</button><button class="chip" type="button">GET /coffee</button></div>
+  </div>
+</header>
+</div>
+
+<div class="ticker" aria-hidden="true"><div><span>aws lambda</span><em>✦</em><span>sqs</span><em>✦</em><span>dynamodb</span><em>✦</em><span>websockets</span><em>✦</em><span>api gateway</span><em>✦</em><span>cloudformation</span><em>✦</em><span>postgres</span><em>✦</em><span>redis</span><em>✦</em><span>rabbitmq</span><em>✦</em><span>celery</span><em>✦</em><span>fastapi</span><em>✦</em><span>go</span><em>✦</em><span>python</span><em>✦</em><span>docker</span><em>✦</em><span>aws lambda</span><em>✦</em><span>sqs</span><em>✦</em><span>dynamodb</span><em>✦</em><span>websockets</span><em>✦</em><span>api gateway</span><em>✦</em><span>cloudformation</span><em>✦</em><span>postgres</span><em>✦</em><span>redis</span><em>✦</em><span>rabbitmq</span><em>✦</em><span>celery</span><em>✦</em><span>fastapi</span><em>✦</em><span>go</span><em>✦</em><span>python</span><em>✦</em><span>docker</span><em>✦</em></div></div>
+
+<main class="wrap">
+
+<section id="work"><h2 class="p2">experience</h2>
+<div class="jobs">
+  <div class="box job"><div class="jh"><div><h3>Q3 Technologies</h3><p>software developer · Sarma, a real-time railway operations platform</p></div><span class="pill">oct 2024 – now</span></div>
+  <ul class="arr"><li>big multi-depot rosters kept dying on API Gateway's <b>29-second limit</b>. moved publishing to async (SQS + 15-min Lambda) and <span class="hl">the timeouts stopped</span></li><li>built real-time WebSocket updates (API Gateway + DynamoDB) so users hear the moment a job finishes. replaced polling, later reused across other operations</li><li>built DynamoDB record locks: atomic conditional writes, TTL auto-expiry and lock refresh, so two people can't overwrite each other</li><li>wrote a parser that turned <span class="hl">100+ Swagger APIs into CloudFormation</span>: hand-made gateways → reproducible infra-as-code</li><li>split the API into 6+ client domains with their own keys and usage plans, locked down with WAF, CloudFront and IP rules. also restored the prod database from snapshots</li></ul></div>
+  <div class="box job"><div class="jh"><div><h3>Veris</h3><p>ai &amp; backend intern · Digicred Technologies</p></div><span class="pill">jan – jun 2023</span></div><ul class="arr"><li>built a secure Slack chatbot for meeting scheduling (Amazon Lex) with phone-code verification, deployed on AWS</li><li>built a question-answering service over Google Sheets data using semantic search</li></ul></div>
+</div></section>
+
+<section id="projects"><h2 class="p1">projects</h2>
+<div class="box proj">
+  <span class="stk">active ✦</span>
+  <div>
+    <h3>Enterprise AI Knowledge &amp; Agent Platform</h3>
+    <p>a multi-tenant document platform. under the AI layer it's a classic backend problem: <b>ingest lots of files without slowing the API</b>, search them fast, and call flaky external services safely.</p>
+    <ul class="arr"><li>uploads go to S3, then RabbitMQ hands them to Celery workers. the API responds instantly while files process in the background</li><li>search lives in Postgres: full-text + pgvector in one DB, merged with reciprocal rank fusion</li><li>a provider-independent client with retries and automatic fallback between vendors</li><li>tools guarded by role-based permissions, schema validation and timeouts, with stored run traces</li><li>GitHub Actions runs a 156-case test set on every change and blocks regressions</li></ul>
+  </div>
+  <div class="side">
+    <div class="metric"><b>async-first</b><span>S3 → RabbitMQ → Celery workers, API never waits</span></div>
+    <div class="tech"><span>python</span><span>fastapi</span><span>postgres</span><span>rabbitmq</span><span>celery</span><span>redis</span><span>docker</span><span>github actions</span></div>
+    <a class="btn blk" href="https://github.com/Purvi09/enterprise-ai-platform">view code ↗</a>
+  </div>
+</div>
+<div class="box mini p2">
+  <div><h3>Event Reminder</h3><p>a secure serverless backend (Lambda + API Gateway, Cognito login) with a React/TypeScript frontend, shipped through CloudFormation + CI/CD.</p></div>
+  <a class="btn blk" href="https://github.com/Purvi09/event-reminder">view code ↗</a>
+</div></section>
+
+<section id="oss"><h2 class="p1">open source</h2>
+<div class="oss">
+  <a class="box pr p2" href="https://github.com/maximhq/bifrost/pull/5068"><span class="stk">+1.4k lines</span><span class="mono">maximhq/bifrost · go</span><h3>added a new provider to Bifrost</h3><p>wired Sarvam AI (chat, text-to-speech, speech-to-text) end to end into an open-source Go gateway.</p><span class="go">PR #5068 ↗</span></a>
+  <a class="box pr" href="https://github.com/maximhq/bifrost/pull/4472"><span class="stk">+500 lines</span><span class="mono">maximhq/bifrost · go</span><h3>per-server tool timeouts</h3><p>each MCP server can override the global tool-execution timeout. ~500 lines across 14 files.</p><span class="go">PR #4472 ↗</span></a>
+  <a class="box pr p1" href="https://github.com/agno-agi/agno/pull/8899"><span class="stk">bug fix</span><span class="mono">agno-agi/agno · python</span><h3>fixed a silent no-op bug</h3><p>memory extraction was silently doing nothing in a multi-agent framework. found it, fixed it.</p><span class="go">PR #8899 ↗</span></a>
+</div></section>
+
+<section><h2 class="p3">toolbox</h2>
+<div class="skills">
+  <div class="box p3"><h3>aws</h3><div class="tech"><span>lambda</span><span>api gateway</span><span>dynamodb</span><span>sqs / sns</span><span>cloudformation</span><span>cloudfront</span><span>cognito</span><span>rds</span><span>secrets manager</span><span>appsync</span><span>waf</span></div></div>
+  <div class="box p1"><h3>backend</h3><div class="tech"><span>async pipelines</span><span>event-driven</span><span>websockets</span><span>distributed locking</span><span>fastapi</span><span>rest apis</span><span>infra-as-code</span></div></div>
+  <div class="box p2"><h3>languages</h3><div class="tech"><span>python</span><span>go</span><span>c++</span><span>typescript</span></div></div>
+  <div class="box"><h3>data, queues &amp; ops</h3><div class="tech"><span>postgres</span><span>redis</span><span>rabbitmq</span><span>celery</span><span>docker</span><span>github actions</span></div></div>
+</div></section>
+
+<section><h2 class="p2">background</h2>
+<div class="edu">
+  <div class="box p1"><h3>NIT Kurukshetra</h3><p>B.Tech, Electrical Engineering · 2020–2024</p><div class="cg">8.99</div><p class="mono" style="font-size:14px;font-weight:600">cgpa</p></div>
+  <div class="box"><h3>side quests</h3><ul class="arr"><li>top <span class="hl">40 teams in India</span> at the Zomato Hackanoodle hackathon, 2022</li><li><span class="hl">700+</span> DSA problems on LeetCode and GeeksforGeeks, plus a Coding Ninjas Certificate of Excellence</li><li>two <span class="hl">Round of Applause</span> awards at Q3 Technologies for effort and ownership</li></ul></div>
+</div></section>
+
+
+<div class="box cta p3" id="contact">
+  <span class="stk">say hi ✦</span>
+  <h2>slow backend?<br>let's fix it.</h2>
+  <p>if your team has a backend that needs to be faster, safer or less of a mystery, i'd love to hear about it.</p>
+  <div class="row">
+    <a class="btn blk" href="mailto:purvigandhi2002@gmail.com">purvigandhi2002@gmail.com</a>
+    <button class="btn" id="cp" type="button">copy email</button>
+    <a class="btn" href="https://www.linkedin.com/in/purvi09/">linkedin ↗</a>
+    <a class="btn" href="https://github.com/purvi09">github ↗</a>
+    <a class="btn" href="https://leetcode.com/purvigandhi227/">leetcode ↗</a>
+  </div>
+</div>
+<footer><span>© 2026 purvi</span><span>hand-coded html + css · no templates</span></footer>
+</main>
+
+<script>
+{
+const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const T={"kind": "term", "hello": "# try an endpoint below. all data is real (well, except /coffee).", "items": [{"label": "GET /about", "q": "curl -s purvi.api/about", "code": 200, "status": "OK", "body": {"name": "purvi", "role": "backend engineer", "company": "Q3 Technologies", "product": "Sarma, real-time railway ops platform", "since": "2024-10", "open_to_work": true}}, {"label": "GET /wins", "q": "curl -s purvi.api/wins", "code": 200, "status": "OK", "body": {"wins": ["sync → async rosters: no more 29s API Gateway timeouts", "websocket job updates replaced polling", "dynamodb locks: zero edit collisions", "100+ swagger APIs → cloudformation", "6+ client API domains behind WAF + CloudFront"]}}, {"label": "GET /stack", "q": "curl -s purvi.api/stack", "code": 200, "status": "OK", "body": {"languages": ["python", "go", "c++"], "aws": ["lambda", "api gateway", "dynamodb", "sqs", "sns", "cloudformation", "cloudfront"], "data": ["postgres", "redis", "rabbitmq", "celery"], "ops": ["docker", "github actions"]}}, {"label": "GET /coffee", "q": "curl -s purvi.api/coffee", "code": 418, "status": "I'm a teapot", "body": {"error": "this server brews tea, not coffee", "hint": "try GET /about"}}]};
+const log=document.getElementById("log"),chips=[...document.querySelectorAll(".chip")];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const lock=v=>chips.forEach(c=>c.disabled=v);
+const add=(cls,html)=>{const d=document.createElement("div");d.className=cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
+async function typeInto(el,text){if(reduce){el.textContent=text;return}for(let i=0;i<=text.length;i+=3){el.textContent=text.slice(0,i);log.scrollTop=log.scrollHeight;await wait(12)}el.textContent=text}
+async function chat(i){
+  const it=T.items[i];lock(true);
+  add("msg u",esc(it.q));
+  const a=add("msg a"+(it.no?" no":""),'<span class="typing">thinking…</span>');
+  await wait(550);
+  a.innerHTML='<span class="t"></span><span class="src"></span>';
+  await typeInto(a.querySelector(".t"),it.a);
+  a.querySelector(".src").textContent=it.src;
+  lock(false);
+}
+function color(json){return esc(json).replace(/(&quot;[^&]*?&quot;)(\s*:)/g,'<span class="k">$1</span>$2').replace(/:\s(&quot;.*?&quot;)/g,': <span class="s">$1</span>').replace(/:\s(\d[\d.]*)/g,': <span class="n">$1</span>')}
+async function term(i){
+  const it=T.items[i];lock(true);
+  add("cmd",esc(it.q));
+  await wait(350);
+  add(it.code<400?"ok":"err",esc("HTTP/1.1 "+it.code+" "+it.status));
+  const pre=document.createElement("pre");log.appendChild(pre);
+  const lines=JSON.stringify(it.body,null,2).split("\n");
+  for(const ln of lines){pre.innerHTML+=color(ln)+"\n";log.scrollTop=log.scrollHeight;await wait(28)}
+  lock(false);
+}
+const run=T.kind==="chat"?chat:term;
+chips.forEach((c,i)=>c.addEventListener("click",()=>run(i)));
+if(T.kind==="chat"){add("msg a",esc(T.hello)+'<span class="src">answers come only from her resume + github</span>')}
+else{add("dim",esc(T.hello))}
+const cp=document.getElementById("cp");
+cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("purvigandhi2002@gmail.com");cp.textContent="copied ✓"}catch(e){cp.textContent="purvigandhi2002@gmail.com"}setTimeout(()=>cp.textContent="copy email",2200)});
+}
+</script>
+
+</body>
+</html>
